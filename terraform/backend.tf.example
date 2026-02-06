@@ -1,0 +1,31 @@
+# Backend Configuration - Remote State Storage
+# Copy this file to backend.tf and fill in your values
+
+terraform {
+  backend "s3" {
+    # S3 bucket for Terraform state storage
+    bucket = "your-terraform-state-bucket"
+    key    = "sentiment-analysis/terraform.tfstate"
+    region = "us-east-1"
+
+    # DynamoDB table for state locking
+    dynamodb_table = "terraform-state-lock"
+
+    # Enable encryption at rest
+    encrypt = true
+
+    # KMS key ID for state encryption (optional but recommended)
+    # kms_key_id = "arn:aws:kms:us-east-1:ACCOUNT_ID:key/KEY_ID"
+  }
+}
+
+# Alternative: Terraform Cloud Backend
+# terraform {
+#   cloud {
+#     organization = "your-org-name"
+#
+#     workspaces {
+#       name = "sentiment-analysis-prod"
+#     }
+#   }
+# }

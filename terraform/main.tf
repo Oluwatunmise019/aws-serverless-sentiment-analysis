@@ -250,6 +250,8 @@ module "observability" {
   # Security
   kms_key_id          = module.security.cloudwatch_kms_key_id
   cloudtrail_role_arn = module.security.cloudtrail_role_arn
+  config_role_arn     = module.security.config_role_arn
+  config_bucket_name  = module.security.config_bucket_name
 }
 
 # Frontend (CloudFront + S3 Dashboard)

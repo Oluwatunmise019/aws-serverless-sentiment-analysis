@@ -24,3 +24,22 @@ variable "cloudtrail_retention_days" {
   type        = number
   default     = 365
 }
+
+# S3 Bucket ARNs for scoped IAM policies
+variable "raw_bucket_arn" {
+  description = "Raw S3 bucket ARN for scoped IAM policies"
+  type        = string
+  default     = ""
+}
+
+variable "processed_bucket_arn" {
+  description = "Processed S3 bucket ARN for scoped IAM policies"
+  type        = string
+  default     = ""
+}
+
+variable "curated_bucket_arn" {
+  description = "Curated S3 bucket ARN for scoped IAM policies"
+  type        = string
+  default     = ""
+}

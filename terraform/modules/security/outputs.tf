@@ -82,3 +82,13 @@ output "comprehend_role_arn" {
   description = "Comprehend IAM role ARN"
   value       = aws_iam_role.comprehend.arn
 }
+
+output "config_role_arn" {
+  description = "AWS Config IAM role ARN"
+  value       = aws_iam_role.config.arn
+}
+
+output "config_bucket_name" {
+  description = "AWS Config S3 bucket name"
+  value       = aws_s3_bucket.config.id
+}

@@ -156,7 +156,7 @@ resource "aws_iam_role_policy" "ingestion_s3" {
         "s3:PutObject",
         "s3:PutObjectAcl"
       ]
-      Resource = "arn:aws:s3:::*-raw-*/*"
+      Resource = var.raw_bucket_arn != "" ? "${var.raw_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-raw-*/*"
     }]
   })
 }
@@ -217,22 +217,22 @@ resource "aws_iam_role_policy" "glue_s3" {
           "s3:PutObject",
           "s3:DeleteObject"
         ]
-        Resource = [
-          "arn:aws:s3:::*-raw-*/*",
-          "arn:aws:s3:::*-processed-*/*",
-          "arn:aws:s3:::*-curated-*/*"
-        ]
+        Resource = compact([
+          var.raw_bucket_arn != "" ? "${var.raw_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-raw-*/*",
+          var.processed_bucket_arn != "" ? "${var.processed_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-processed-*/*",
+          var.curated_bucket_arn != "" ? "${var.curated_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-curated-*/*"
+        ])
       },
       {
         Effect = "Allow"
         Action = [
           "s3:ListBucket"
         ]
-        Resource = [
-          "arn:aws:s3:::*-raw-*",
-          "arn:aws:s3:::*-processed-*",
-          "arn:aws:s3:::*-curated-*"
-        ]
+        Resource = compact([
+          var.raw_bucket_arn != "" ? var.raw_bucket_arn : "arn:aws:s3:::${local.name_prefix}-raw-*",
+          var.processed_bucket_arn != "" ? var.processed_bucket_arn : "arn:aws:s3:::${local.name_prefix}-processed-*",
+          var.curated_bucket_arn != "" ? var.curated_bucket_arn : "arn:aws:s3:::${local.name_prefix}-curated-*"
+        ])
       }
     ]
   })
@@ -268,9 +268,18 @@ resource "aws_iam_role_policy" "glue_comprehend" {
       Action = [
         "comprehend:DetectEntities",
         "comprehend:DetectPiiEntities",
-        "comprehendmedical:*"
+        "comprehendmedical:DetectEntitiesV2",
+        "comprehendmedical:DetectPHI",
+        "comprehendmedical:InferICD10CM",
+        "comprehendmedical:InferRxNorm",
+        "comprehendmedical:InferSNOMEDCT"
       ]
       Resource = "*"
+      Condition = {
+        StringEquals = {
+          "aws:RequestedRegion" = data.aws_region.current.name
+        }
+      }
     }]
   })
 }
@@ -315,7 +324,9 @@ resource "aws_iam_role_policy" "step_functions_invoke" {
           "glue:GetJobRuns",
           "glue:BatchStopJobRun"
         ]
-        Resource = "*"
+        Resource = [
+          "arn:aws:glue:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:job/${local.name_prefix}-*"
+        ]
       },
       {
         Effect = "Allow"
@@ -329,7 +340,7 @@ resource "aws_iam_role_policy" "step_functions_invoke" {
         Action = [
           "sagemaker:InvokeEndpoint"
         ]
-        Resource = "arn:aws:sagemaker:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:endpoint/*"
+        Resource = "arn:aws:sagemaker:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:endpoint/${local.name_prefix}-*"
       }
     ]
   })
@@ -367,10 +378,10 @@ resource "aws_iam_role_policy" "sagemaker_s3" {
         "s3:GetObject",
         "s3:PutObject"
       ]
-      Resource = [
-        "arn:aws:s3:::*-processed-*/*",
-        "arn:aws:s3:::*-curated-*/*"
-      ]
+      Resource = compact([
+        var.processed_bucket_arn != "" ? "${var.processed_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-processed-*/*",
+        var.curated_bucket_arn != "" ? "${var.curated_bucket_arn}/*" : "arn:aws:s3:::${local.name_prefix}-curated-*/*"
+      ])
     }]
   })
 }
@@ -403,12 +414,18 @@ resource "aws_iam_role_policy" "sagemaker_ecr" {
       {
         Effect = "Allow"
         Action = [
-          "ecr:GetAuthorizationToken",
+          "ecr:GetAuthorizationToken"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchGetImage"
         ]
-        Resource = "*"
+        Resource = "arn:aws:ecr:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:repository/${local.name_prefix}-*"
       }
     ]
   })
@@ -546,12 +563,163 @@ resource "aws_iam_role_policy" "comprehend_access" {
     Statement = [{
       Effect = "Allow"
       Action = [
-        "comprehendmedical:*",
+        "comprehendmedical:DetectEntitiesV2",
+        "comprehendmedical:DetectPHI",
+        "comprehendmedical:InferICD10CM",
+        "comprehendmedical:InferRxNorm",
+        "comprehendmedical:InferSNOMEDCT",
         "comprehend:DetectSentiment",
         "comprehend:DetectPiiEntities"
       ]
       Resource = "*"
+      Condition = {
+        StringEquals = {
+          "aws:RequestedRegion" = data.aws_region.current.name
+        }
+      }
     }]
+  })
+}
+
+# AWS Config Role
+resource "aws_iam_role" "config" {
+  name = "${local.name_prefix}-config-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Principal = {
+        Service = "config.amazonaws.com"
+      }
+      Action = "sts:AssumeRole"
+    }]
+  })
+
+  tags = {
+    Name = "${local.name_prefix}-config-role"
+  }
+}
+
+resource "aws_iam_role_policy_attachment" "config_policy" {
+  role       = aws_iam_role.config.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/ConfigRole"
+}
+
+resource "aws_iam_role_policy" "config_s3" {
+  name = "s3-delivery"
+  role = aws_iam_role.config.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow"
+      Action = [
+        "s3:PutObject",
+        "s3:GetBucketLocation"
+      ]
+      Resource = "arn:aws:s3:::${local.name_prefix}-config-*/*"
+      Condition = {
+        StringEquals = {
+          "s3:x-amz-server-side-encryption" = "aws:kms"
+        }
+      }
+    }]
+  })
+}
+
+# Config S3 Bucket
+resource "aws_s3_bucket" "config" {
+  bucket = "${local.name_prefix}-config-${data.aws_caller_identity.current.account_id}"
+
+  tags = {
+    Name = "${local.name_prefix}-config"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.s3.id
+    }
+    bucket_key_enabled = true
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_policy" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid    = "AWSConfigBucketPermissionsCheck"
+        Effect = "Allow"
+        Principal = {
+          Service = "config.amazonaws.com"
+        }
+        Action   = "s3:GetBucketAcl"
+        Resource = aws_s3_bucket.config.arn
+      },
+      {
+        Sid    = "AWSConfigBucketExistenceCheck"
+        Effect = "Allow"
+        Principal = {
+          Service = "config.amazonaws.com"
+        }
+        Action   = "s3:ListBucket"
+        Resource = aws_s3_bucket.config.arn
+      },
+      {
+        Sid    = "AWSConfigBucketPutObject"
+        Effect = "Allow"
+        Principal = {
+          Service = "config.amazonaws.com"
+        }
+        Action   = "s3:PutObject"
+        Resource = "${aws_s3_bucket.config.arn}/*"
+        Condition = {
+          StringEquals = {
+            "s3:x-amz-acl" = "bucket-owner-full-control"
+          }
+        }
+      },
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.config.arn,
+          "${aws_s3_bucket.config.arn}/*"
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      }
+    ]
   })
 }
 

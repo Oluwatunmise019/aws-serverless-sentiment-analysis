@@ -81,6 +81,31 @@ resource "aws_s3_bucket_logging" "raw" {
   target_prefix = "raw-access-logs/"
 }
 
+resource "aws_s3_bucket_policy" "raw" {
+  bucket = aws_s3_bucket.raw.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.raw.arn,
+          "${aws_s3_bucket.raw.arn}/*"
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      }
+    ]
+  })
+}
+
 # Processed Bucket
 resource "aws_s3_bucket" "processed" {
   bucket = "${local.name_prefix}-processed-${data.aws_caller_identity.current.account_id}"
@@ -143,6 +168,31 @@ resource "aws_s3_bucket_lifecycle_configuration" "processed" {
   }
 }
 
+resource "aws_s3_bucket_policy" "processed" {
+  bucket = aws_s3_bucket.processed.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.processed.arn,
+          "${aws_s3_bucket.processed.arn}/*"
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      }
+    ]
+  })
+}
+
 # Curated Bucket (analytics-ready)
 resource "aws_s3_bucket" "curated" {
   bucket = "${local.name_prefix}-curated-${data.aws_caller_identity.current.account_id}"
@@ -181,6 +231,31 @@ resource "aws_s3_bucket_public_access_block" "curated" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_policy" "curated" {
+  bucket = aws_s3_bucket.curated.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Sid       = "DenyInsecureTransport"
+        Effect    = "Deny"
+        Principal = "*"
+        Action    = "s3:*"
+        Resource = [
+          aws_s3_bucket.curated.arn,
+          "${aws_s3_bucket.curated.arn}/*"
+        ]
+        Condition = {
+          Bool = {
+            "aws:SecureTransport" = "false"
+          }
+        }
+      }
+    ]
+  })
 }
 
 # Access Logs Bucket (optional)
