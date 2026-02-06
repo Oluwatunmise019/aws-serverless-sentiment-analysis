@@ -82,17 +82,17 @@ module "ingestion" {
   sector       = var.sector
 
   # Network
-  vpc_id              = module.network.vpc_id
-  private_subnet_ids  = module.network.private_subnet_ids
-  api_gateway_sg_id   = module.network.api_gateway_sg_id
+  vpc_id             = module.network.vpc_id
+  private_subnet_ids = module.network.private_subnet_ids
+  api_gateway_sg_id  = module.network.api_gateway_sg_id
 
   # Storage
   raw_bucket_name = module.data_lake.raw_bucket_name
   raw_bucket_arn  = module.data_lake.raw_bucket_arn
 
   # Security
-  kms_key_id          = module.security.s3_kms_key_id
-  ingestion_role_arn  = module.security.ingestion_role_arn
+  kms_key_id         = module.security.s3_kms_key_id
+  ingestion_role_arn = module.security.ingestion_role_arn
 
   # Finance-specific: enable streaming + WAF
   enable_streaming = var.sector == "finance" ? true : false
@@ -116,8 +116,8 @@ module "processing" {
   glue_database_name    = module.data_lake.glue_database_name
 
   # Security
-  kms_key_id           = module.security.s3_kms_key_id
-  glue_role_arn        = module.security.glue_role_arn
+  kms_key_id              = module.security.s3_kms_key_id
+  glue_role_arn           = module.security.glue_role_arn
   step_functions_role_arn = module.security.step_functions_role_arn
 
   # Network (for Glue jobs in VPC)
@@ -157,7 +157,7 @@ module "ml_inference" {
   use_comprehend_medical = var.sector == "healthcare" ? true : false
 
   # Finance: deploy custom SageMaker endpoint
-  deploy_custom_endpoint = var.sector == "finance" ? true : false
+  deploy_custom_endpoint  = var.sector == "finance" ? true : false
   sagemaker_instance_type = var.sagemaker_instance_type
 
   # Finance: enable model monitoring
@@ -180,7 +180,7 @@ module "storage" {
 
   # DynamoDB configuration
   enable_point_in_time_recovery = true
-  enable_deletion_protection     = var.environment == "prod" ? true : false
+  enable_deletion_protection    = var.environment == "prod" ? true : false
 
   # Finance: optional OpenSearch for analytics
   enable_opensearch = var.sector == "finance" ? var.enable_opensearch : false
@@ -209,15 +209,15 @@ module "api" {
   dynamodb_table_arn  = module.storage.sentiment_table_arn
 
   # Security
-  kms_key_id      = module.security.lambda_kms_key_id
+  kms_key_id          = module.security.lambda_kms_key_id
   api_lambda_role_arn = module.security.api_lambda_role_arn
 
   # Finance: enable WAF + rate limiting
   enable_waf = var.sector == "finance" ? true : false
 
   # Healthcare: stricter access controls
-  require_api_key        = var.sector == "healthcare" ? true : false
-  enable_vpc_link        = true
+  require_api_key = var.sector == "healthcare" ? true : false
+  enable_vpc_link = true
 
   # Observability
   log_group_name = module.observability.api_log_group_name
@@ -248,7 +248,7 @@ module "observability" {
   ]
 
   # Security
-  kms_key_id = module.security.cloudwatch_kms_key_id
+  kms_key_id          = module.security.cloudwatch_kms_key_id
   cloudtrail_role_arn = module.security.cloudtrail_role_arn
 }
 

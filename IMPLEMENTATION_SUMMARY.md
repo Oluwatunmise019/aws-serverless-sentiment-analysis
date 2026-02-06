@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains Terraform infrastructure code for an end-to-end sentiment analysis pipeline on AWS, designed to support both healthcare and financial services sectors with sector-specific compliance and performance requirements.
+This workspace contains Terraform infrastructure code for an end-to-end sentiment analysis pipeline on AWS, designed to support both healthcare and financial services sectors with sector-specific compliance and performance requirements.
 
 ## What's Implemented
 
