@@ -30,10 +30,10 @@
     {
       "id": "lane2",
       "label": "2. API & Ingestion",
-      "x": 0,
-      "y": 430,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "type": "container",
+      "x": 0,
+      "y": 430,
       "width": 1620,
       "height": 330
     },
@@ -73,10 +73,10 @@
     {
       "id": "lane3",
       "label": "3. Orchestration",
-      "x": 0,
-      "y": 860,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/integration/step-functions.png",
       "type": "container",
+      "x": 0,
+      "y": 860,
       "width": 740,
       "height": 330
     },
@@ -99,10 +99,10 @@
     {
       "id": "lane4",
       "label": "4. Processing",
-      "x": 0,
-      "y": 1290,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/glue.png",
       "type": "container",
+      "x": 0,
+      "y": 1290,
       "width": 1180,
       "height": 330
     },
@@ -135,10 +135,10 @@
     {
       "id": "lane5",
       "label": "5. ML Inference",
-      "x": 0,
-      "y": 1720,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
       "type": "container",
+      "x": 0,
+      "y": 1720,
       "width": 1180,
       "height": 330
     },
@@ -171,10 +171,10 @@
     {
       "id": "lane6",
       "label": "6. Data Stores",
-      "x": 0,
-      "y": 2150,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
       "type": "container",
+      "x": 0,
+      "y": 2150,
       "width": 740,
       "height": 330
     },
@@ -199,10 +199,10 @@
     {
       "id": "lane7",
       "label": "7. Serving",
-      "x": 0,
-      "y": 2580,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "type": "container",
+      "x": 0,
+      "y": 2580,
       "width": 1180,
       "height": 330
     },
@@ -235,10 +235,10 @@
     {
       "id": "security_box",
       "label": "Security",
+      "x": 1280,
+      "y": 2000,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
       "type": "container",
-      "x": 2284,
-      "y": 2000,
       "width": 526,
       "height": 594
     },
@@ -270,10 +270,10 @@
     {
       "id": "observability_box",
       "label": "Observability",
-      "x": 2300,
-      "y": 973,
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudwatch.png",
       "type": "container",
+      "x": 1700,
+      "y": 973,
       "width": 300,
       "height": 630
     },
