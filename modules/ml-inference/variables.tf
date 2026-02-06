@@ -1,0 +1,15 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "sector" { type = string }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "sagemaker_sg_id" { type = string }
+variable "kms_key_id" { type = string }
+variable "sagemaker_role_arn" { type = string }
+variable "processed_bucket_name" { type = string }
+variable "curated_bucket_name" { type = string }
+variable "use_comprehend_medical" { type = bool }
+variable "deploy_custom_endpoint" { type = bool }
+variable "sagemaker_instance_type" { type = string }
+variable "enable_model_monitoring" { type = bool }
+variable "log_group_name" { type = string }

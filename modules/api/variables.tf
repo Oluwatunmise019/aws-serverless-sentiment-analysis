@@ -1,0 +1,14 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "sector" { type = string }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "api_lambda_sg_id" { type = string }
+variable "dynamodb_table_name" { type = string }
+variable "dynamodb_table_arn" { type = string }
+variable "kms_key_id" { type = string }
+variable "api_lambda_role_arn" { type = string }
+variable "enable_waf" { type = bool }
+variable "require_api_key" { type = bool }
+variable "enable_vpc_link" { type = bool }
+variable "log_group_name" { type = string }

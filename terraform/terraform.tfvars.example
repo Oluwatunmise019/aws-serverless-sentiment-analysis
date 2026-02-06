@@ -1,0 +1,40 @@
+# Example Terraform Variables
+# Copy this file to terraform.tfvars and customize for your deployment
+
+# Project Configuration
+project_name = "sentiment-analysis"
+environment  = "prod"  # dev, staging, prod
+sector       = "healthcare"  # healthcare or finance
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Network Configuration
+vpc_cidr = "10.0.0.0/16"
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b"
+]
+
+# Security Configuration
+alarm_email = "ops@example.com"
+
+kms_admin_arns = [
+  # "arn:aws:iam::123456789012:user/admin",
+  # "arn:aws:iam::123456789012:role/AdminRole"
+]
+
+dashboard_allowed_ips = [
+  # "10.0.0.0/8",        # Internal network
+  # "203.0.113.0/24"     # Office network
+]
+
+# ML Configuration (Finance only)
+sagemaker_instance_type = "ml.m5.xlarge"
+enable_opensearch       = false
+
+# Additional Tags
+additional_tags = {
+  CostCenter = "Engineering"
+  Owner      = "Data Team"
+}

@@ -1,0 +1,13 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "sector" { type = string }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "api_gateway_sg_id" { type = string }
+variable "raw_bucket_name" { type = string }
+variable "raw_bucket_arn" { type = string }
+variable "kms_key_id" { type = string }
+variable "ingestion_role_arn" { type = string }
+variable "enable_streaming" { type = bool }
+variable "enable_waf" { type = bool }
+variable "enable_batch_only" { type = bool }

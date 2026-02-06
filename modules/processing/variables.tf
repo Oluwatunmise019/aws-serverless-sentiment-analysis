@@ -1,0 +1,14 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "sector" { type = string }
+variable "raw_bucket_name" { type = string }
+variable "processed_bucket_name" { type = string }
+variable "glue_database_name" { type = string }
+variable "kms_key_id" { type = string }
+variable "glue_role_arn" { type = string }
+variable "step_functions_role_arn" { type = string }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "glue_sg_id" { type = string }
+variable "enable_deidentification" { type = bool }
+variable "log_group_name" { type = string }

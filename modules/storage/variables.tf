@@ -1,0 +1,10 @@
+variable "project_name" { type = string }
+variable "environment" { type = string }
+variable "sector" { type = string }
+variable "kms_key_arn" { type = string }
+variable "enable_point_in_time_recovery" { type = bool }
+variable "enable_deletion_protection" { type = bool }
+variable "enable_opensearch" { type = bool }
+variable "vpc_id" { type = string }
+variable "private_subnet_ids" { type = list(string) }
+variable "opensearch_sg_id" { type = string }
