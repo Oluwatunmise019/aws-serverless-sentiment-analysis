@@ -4,26 +4,26 @@
     {
       "id": "lane1",
       "label": "1. Edge / Users",
-      "icon": "/icons/aws/network/cloudfront.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/cloudfront.png",
       "type": "container",
       "x": 0,
-      "y": 0,
-      "width": 2200,
-      "height": 330
+      "y": -23,
+      "width": 740,
+      "height": 353
     },
     {
       "id": "users",
       "label": "Users",
-      "icon": "/icons/aws/network/cloudfront-edge-location.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/cloudfront-edge-location.png",
       "x": 90,
-      "y": 90,
+      "y": 113,
       "parentId": "lane1"
     },
     {
       "id": "cloudfront_edge",
       "label": "CloudFront",
-      "icon": "/icons/aws/network/cloudfront.png",
-      "x": 1990,
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/cloudfront.png",
+      "x": 530,
       "y": 90,
       "parentId": "lane1"
     },
@@ -32,7 +32,7 @@
       "label": "2. API & Ingestion",
       "x": 0,
       "y": 430,
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "type": "container",
       "width": 1620,
       "height": 330
@@ -41,7 +41,7 @@
       "id": "api_ingest",
       "label": "API Gateway",
       "subtitle": "Ingestion",
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "x": 90,
       "y": 90,
       "parentId": "lane2"
@@ -49,7 +49,7 @@
     {
       "id": "lambda_ingest",
       "label": "Lambda",
-      "icon": "/icons/aws/compute/lambda.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/lambda.png",
       "x": 530,
       "y": 90,
       "parentId": "lane2"
@@ -57,7 +57,7 @@
     {
       "id": "kinesis_stream",
       "label": "Kinesis",
-      "icon": "/icons/aws/analytics/kinesis-data-streams.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/kinesis-data-streams.png",
       "x": 970,
       "y": 90,
       "parentId": "lane2"
@@ -65,7 +65,7 @@
     {
       "id": "s3_raw_lane2",
       "label": "S3 Raw",
-      "icon": "/icons/aws/storage/s3-access-points.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/s3-access-points.png",
       "x": 1410,
       "y": 90,
       "parentId": "lane2"
@@ -75,7 +75,7 @@
       "label": "3. Orchestration",
       "x": 0,
       "y": 860,
-      "icon": "/icons/aws/integration/step-functions.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/integration/step-functions.png",
       "type": "container",
       "width": 740,
       "height": 330
@@ -83,7 +83,7 @@
     {
       "id": "eventbridge_trigger",
       "label": "EventBridge",
-      "icon": "/icons/aws/integration/step-functions.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/integration/step-functions.png",
       "x": 90,
       "y": 90,
       "parentId": "lane3"
@@ -91,7 +91,7 @@
     {
       "id": "step_fn",
       "label": "Step Functions",
-      "icon": "/icons/aws/integration/step-functions.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/integration/step-functions.png",
       "x": 530,
       "y": 90,
       "parentId": "lane3"
@@ -101,7 +101,7 @@
       "label": "4. Processing",
       "x": 0,
       "y": 1290,
-      "icon": "/icons/aws/analytics/glue.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/glue.png",
       "type": "container",
       "width": 1180,
       "height": 330
@@ -110,7 +110,7 @@
       "id": "glue_clean",
       "label": "Glue ETL",
       "subtitle": "Clean",
-      "icon": "/icons/aws/analytics/glue.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/glue.png",
       "x": 90,
       "y": 90,
       "parentId": "lane4"
@@ -118,7 +118,7 @@
     {
       "id": "s3_processed_lane4",
       "label": "S3 Processed",
-      "icon": "/icons/aws/storage/s3-access-points.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/s3-access-points.png",
       "x": 530,
       "y": 90,
       "parentId": "lane4"
@@ -127,7 +127,7 @@
       "id": "glue_deid",
       "label": "Glue ETL",
       "subtitle": "De-ID",
-      "icon": "/icons/aws/analytics/glue.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/glue.png",
       "x": 970,
       "y": 90,
       "parentId": "lane4"
@@ -137,7 +137,7 @@
       "label": "5. ML Inference",
       "x": 0,
       "y": 1720,
-      "icon": "/icons/aws/ml/sagemaker.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
       "type": "container",
       "width": 1180,
       "height": 330
@@ -146,7 +146,7 @@
       "id": "comprehend_health",
       "label": "Comprehend",
       "subtitle": "Healthcare",
-      "icon": "/icons/aws/ml/comprehend.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/comprehend.png",
       "x": 90,
       "y": 90,
       "parentId": "lane5"
@@ -155,7 +155,7 @@
       "id": "sagemaker_finance",
       "label": "SageMaker",
       "subtitle": "Finance",
-      "icon": "/icons/aws/ml/sagemaker.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/ml/sagemaker.png",
       "x": 530,
       "y": 90,
       "parentId": "lane5"
@@ -163,7 +163,7 @@
     {
       "id": "s3_curated_lane5",
       "label": "S3 Curated",
-      "icon": "/icons/aws/storage/s3-access-points.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/storage/s3-access-points.png",
       "x": 970,
       "y": 90,
       "parentId": "lane5"
@@ -173,7 +173,7 @@
       "label": "6. Data Stores",
       "x": 0,
       "y": 2150,
-      "icon": "/icons/aws/database/dynamodb.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
       "type": "container",
       "width": 740,
       "height": 330
@@ -182,7 +182,7 @@
       "id": "dynamodb_results",
       "label": "DynamoDB",
       "subtitle": "Sentiment Results",
-      "icon": "/icons/aws/database/dynamodb.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
       "x": 90,
       "y": 90,
       "parentId": "lane6"
@@ -191,7 +191,7 @@
       "id": "opensearch_analytics",
       "label": "OpenSearch",
       "subtitle": "Finance",
-      "icon": "/icons/aws/database/dynamodb.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/database/dynamodb.png",
       "x": 530,
       "y": 90,
       "parentId": "lane6"
@@ -201,7 +201,7 @@
       "label": "7. Serving",
       "x": 0,
       "y": 2580,
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "type": "container",
       "width": 1180,
       "height": 330
@@ -210,7 +210,7 @@
       "id": "lambda_query_serve",
       "label": "Lambda",
       "subtitle": "Query",
-      "icon": "/icons/aws/compute/lambda.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/lambda.png",
       "x": 90,
       "y": 90,
       "parentId": "lane7"
@@ -219,7 +219,7 @@
       "id": "api_results",
       "label": "API Gateway",
       "subtitle": "Results",
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "x": 530,
       "y": 90,
       "parentId": "lane7"
@@ -227,7 +227,7 @@
     {
       "id": "quicksight_dash",
       "label": "QuickSight",
-      "icon": "/icons/aws/network/cloudfront.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/cloudfront.png",
       "x": 970,
       "y": 90,
       "parentId": "lane7"
@@ -235,44 +235,44 @@
     {
       "id": "security_box",
       "label": "Security",
-      "icon": "/icons/aws/security/security-hub.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
       "type": "container",
-      "x": 2300,
-      "y": 0,
-      "width": 300,
-      "height": 880
+      "x": 2284,
+      "y": 2000,
+      "width": 526,
+      "height": 594
     },
     {
       "id": "vpc_net",
       "label": "VPC",
       "subtitle": "Private Network",
-      "icon": "/icons/aws/network/vpc.png",
-      "x": 90,
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/vpc.png",
+      "x": 316,
       "y": 90,
       "parentId": "security_box"
     },
     {
       "id": "iam_roles",
       "label": "IAM Roles",
-      "icon": "/icons/aws/security/security-hub.png",
-      "x": 90,
-      "y": 340,
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/security-hub.png",
+      "x": 316,
+      "y": 354,
       "parentId": "security_box"
     },
     {
       "id": "kms_keys",
       "label": "KMS Keys",
-      "icon": "/icons/aws/security/key-management-service.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/key-management-service.png",
       "x": 90,
-      "y": 640,
+      "y": 254,
       "parentId": "security_box"
     },
     {
       "id": "observability_box",
       "label": "Observability",
-      "x": 2400,
-      "y": 980,
-      "icon": "/icons/aws/management/cloudwatch.png",
+      "x": 2300,
+      "y": 973,
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudwatch.png",
       "type": "container",
       "width": 300,
       "height": 630
@@ -280,7 +280,7 @@
     {
       "id": "cloudwatch_logs",
       "label": "CloudWatch",
-      "icon": "/icons/aws/management/cloudwatch.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudwatch.png",
       "x": 90,
       "y": 90,
       "parentId": "observability_box"
@@ -288,7 +288,7 @@
     {
       "id": "sns_alarms",
       "label": "SNS Alarms",
-      "icon": "/icons/aws/management/cloudwatch.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/management/cloudwatch.png",
       "x": 90,
       "y": 390,
       "parentId": "observability_box"
