@@ -1,0 +1,278 @@
+{
+  "name": "sentiment-analysis-architecture",
+  "nodes": [
+    {
+      "id": "vpc",
+      "label": "VPC",
+      "subtitle": "10.0.0.0/16",
+      "icon": "/icons/aws/network/vpc.png",
+      "type": "container",
+      "x": 90,
+      "y": 80,
+      "width": 2290,
+      "height": 830
+    },
+    {
+      "id": "ingestion_api",
+      "label": "API Gateway",
+      "subtitle": "Data Ingestion",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "vpc"
+    },
+    {
+      "id": "ingestion_lambda",
+      "label": "Lambda",
+      "subtitle": "Ingest Handler",
+      "icon": "/icons/aws/compute/lambda.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "vpc"
+    },
+    {
+      "id": "kinesis",
+      "label": "Kinesis",
+      "subtitle": "Real-time Stream",
+      "icon": "/icons/aws/analytics/kinesis-data-streams.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "vpc"
+    },
+    {
+      "id": "glue_etl",
+      "label": "Glue ETL",
+      "subtitle": "Preprocessing",
+      "icon": "/icons/aws/analytics/glue.png",
+      "x": 90,
+      "y": 340,
+      "parentId": "vpc"
+    },
+    {
+      "id": "step_functions",
+      "label": "Step Functions",
+      "subtitle": "Orchestration",
+      "icon": "/icons/aws/integration/step-functions.png",
+      "x": 310,
+      "y": 340,
+      "parentId": "vpc"
+    },
+    {
+      "id": "comprehend",
+      "label": "Comprehend",
+      "subtitle": "Healthcare",
+      "icon": "/icons/aws/ml/comprehend.png",
+      "x": 90,
+      "y": 590,
+      "parentId": "vpc"
+    },
+    {
+      "id": "sagemaker",
+      "label": "SageMaker",
+      "subtitle": "Finance FinBERT",
+      "icon": "/icons/aws/ml/sagemaker.png",
+      "x": 310,
+      "y": 590,
+      "parentId": "vpc"
+    },
+    {
+      "id": "api_lambda",
+      "label": "Lambda",
+      "subtitle": "Query Handler",
+      "icon": "/icons/aws/compute/lambda.png",
+      "x": 1860,
+      "y": 340,
+      "parentId": "vpc"
+    },
+    {
+      "id": "api_gateway",
+      "label": "API Gateway",
+      "subtitle": "Results API",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "x": 2080,
+      "y": 340,
+      "parentId": "vpc"
+    },
+    {
+      "id": "s3_raw",
+      "label": "S3",
+      "x": 880,
+      "y": 1010,
+      "subtitle": "Raw Bucket",
+      "icon": "/icons/aws/storage/s3-access-points.png"
+    },
+    {
+      "id": "s3_processed",
+      "label": "S3",
+      "x": 880,
+      "y": 1330,
+      "subtitle": "Processed Bucket",
+      "icon": "/icons/aws/storage/s3-access-points.png"
+    },
+    {
+      "id": "s3_curated",
+      "label": "S3",
+      "x": 880,
+      "y": 1650,
+      "subtitle": "Curated Bucket",
+      "icon": "/icons/aws/storage/s3-access-points.png"
+    },
+    {
+      "id": "dynamodb",
+      "label": "DynamoDB",
+      "x": 1650,
+      "y": 1650,
+      "subtitle": "Sentiment Results",
+      "icon": "/icons/aws/database/dynamodb.png"
+    },
+    {
+      "id": "cloudfront",
+      "label": "CloudFront",
+      "subtitle": "Dashboard CDN",
+      "icon": "/icons/aws/network/cloudfront.png",
+      "x": 2500,
+      "y": 400
+    },
+    {
+      "id": "kms",
+      "label": "KMS",
+      "x": 50,
+      "y": 1010,
+      "subtitle": "5 Encryption Keys",
+      "icon": "/icons/aws/security/key-management-service.png"
+    },
+    {
+      "id": "cloudwatch",
+      "label": "CloudWatch",
+      "subtitle": "Logs & Alarms",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "x": 2500,
+      "y": 80
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "ingestion_api",
+      "target": "ingestion_lambda",
+      "label": "POST /ingest"
+    },
+    {
+      "id": "e2",
+      "source": "ingestion_lambda",
+      "target": "kinesis",
+      "label": "stream"
+    },
+    {
+      "id": "e3",
+      "source": "kinesis",
+      "target": "s3_raw",
+      "label": "batch write"
+    },
+    {
+      "id": "e4",
+      "source": "s3_raw",
+      "target": "glue_etl",
+      "label": "S3 events"
+    },
+    {
+      "id": "e5",
+      "source": "glue_etl",
+      "target": "step_functions",
+      "label": "trigger"
+    },
+    {
+      "id": "e6",
+      "source": "step_functions",
+      "target": "s3_processed",
+      "label": "cleaned data"
+    },
+    {
+      "id": "e7",
+      "source": "s3_processed",
+      "target": "comprehend",
+      "label": "healthcare"
+    },
+    {
+      "id": "e8",
+      "source": "s3_processed",
+      "target": "sagemaker",
+      "label": "finance"
+    },
+    {
+      "id": "e9",
+      "source": "comprehend",
+      "target": "s3_curated",
+      "label": "sentiment scores"
+    },
+    {
+      "id": "e10",
+      "source": "sagemaker",
+      "target": "s3_curated",
+      "label": "sentiment scores"
+    },
+    {
+      "id": "e11",
+      "source": "s3_curated",
+      "target": "dynamodb",
+      "label": "index results"
+    },
+    {
+      "id": "e12",
+      "source": "dynamodb",
+      "target": "api_lambda",
+      "label": "query"
+    },
+    {
+      "id": "e13",
+      "source": "api_lambda",
+      "target": "api_gateway",
+      "label": "response"
+    },
+    {
+      "id": "e14",
+      "source": "api_gateway",
+      "target": "cloudfront",
+      "label": "dashboard API"
+    },
+    {
+      "id": "e15",
+      "source": "kms",
+      "target": "s3_raw",
+      "color": "purple",
+      "style": "dashed"
+    },
+    {
+      "id": "e16",
+      "source": "kms",
+      "target": "dynamodb",
+      "color": "purple",
+      "style": "dashed"
+    },
+    {
+      "id": "e17",
+      "source": "cloudwatch",
+      "target": "vpc",
+      "color": "blue",
+      "style": "dotted"
+    }
+  ],
+  "legend": {
+    "edges": [
+      {
+        "label": "Data Flow",
+        "style": "solid"
+      },
+      {
+        "label": "Encryption",
+        "color": "purple",
+        "style": "dashed"
+      },
+      {
+        "label": "Monitoring",
+        "color": "blue",
+        "style": "dotted"
+      }
+    ]
+  }
+}
