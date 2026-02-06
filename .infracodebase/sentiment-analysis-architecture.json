@@ -2,21 +2,32 @@
   "name": "sentiment-analysis-architecture",
   "nodes": [
     {
+      "id": "security_container",
+      "label": "Security",
+      "icon": "/icons/aws/security/security-hub.png",
+      "type": "container",
+      "x": 2700,
+      "y": 0,
+      "width": 2470,
+      "height": 1060
+    },
+    {
       "id": "vpc",
       "label": "VPC",
       "subtitle": "10.0.0.0/16",
       "icon": "/icons/aws/network/vpc.png",
       "type": "container",
       "x": 90,
-      "y": 80,
+      "y": 90,
       "width": 2290,
-      "height": 830
+      "height": 580,
+      "parentId": "security_container"
     },
     {
       "id": "ingestion_api",
       "label": "API Gateway",
       "subtitle": "Data Ingestion",
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "x": 90,
       "y": 90,
       "parentId": "vpc"
@@ -25,37 +36,67 @@
       "id": "ingestion_lambda",
       "label": "Lambda",
       "subtitle": "Ingest Handler",
-      "icon": "/icons/aws/compute/lambda.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/lambda.png",
       "x": 310,
       "y": 90,
       "parentId": "vpc"
     },
     {
+      "id": "ingestion_lane",
+      "label": "API & Ingestion",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "type": "container",
+      "x": 0,
+      "y": 430,
+      "width": 1180,
+      "height": 330
+    },
+    {
       "id": "kinesis",
       "label": "Kinesis",
-      "subtitle": "Real-time Stream",
+      "subtitle": "Stream (Finance)",
       "icon": "/icons/aws/analytics/kinesis-data-streams.png",
-      "x": 530,
+      "x": 970,
       "y": 90,
-      "parentId": "vpc"
+      "parentId": "ingestion_lane"
     },
     {
       "id": "glue_etl",
       "label": "Glue ETL",
       "subtitle": "Preprocessing",
-      "icon": "/icons/aws/analytics/glue.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/analytics/glue.png",
       "x": 90,
       "y": 340,
       "parentId": "vpc"
     },
     {
+      "id": "orchestration_lane",
+      "label": "Orchestration",
+      "icon": "/icons/aws/integration/step-functions.png",
+      "type": "container",
+      "x": 0,
+      "y": 860,
+      "width": 740,
+      "height": 330
+    },
+    {
       "id": "step_functions",
       "label": "Step Functions",
-      "subtitle": "Orchestration",
+      "subtitle": "Pipeline Orchestration",
       "icon": "/icons/aws/integration/step-functions.png",
-      "x": 310,
-      "y": 340,
-      "parentId": "vpc"
+      "x": 530,
+      "y": 90,
+      "parentId": "orchestration_lane"
+    },
+    {
+      "id": "ml_lane",
+      "label": "ML Inference",
+      "icon": "/icons/aws/ml/sagemaker.png",
+      "type": "container",
+      "x": 0,
+      "y": 1720,
+      "width": 740,
+      "height": 330
     },
     {
       "id": "comprehend",
@@ -63,23 +104,23 @@
       "subtitle": "Healthcare",
       "icon": "/icons/aws/ml/comprehend.png",
       "x": 90,
-      "y": 590,
-      "parentId": "vpc"
+      "y": 90,
+      "parentId": "ml_lane"
     },
     {
       "id": "sagemaker",
       "label": "SageMaker",
       "subtitle": "Finance FinBERT",
       "icon": "/icons/aws/ml/sagemaker.png",
-      "x": 310,
-      "y": 590,
-      "parentId": "vpc"
+      "x": 530,
+      "y": 90,
+      "parentId": "ml_lane"
     },
     {
       "id": "api_lambda",
       "label": "Lambda",
       "subtitle": "Query Handler",
-      "icon": "/icons/aws/compute/lambda.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/compute/lambda.png",
       "x": 1860,
       "y": 340,
       "parentId": "vpc"
@@ -88,171 +129,367 @@
       "id": "api_gateway",
       "label": "API Gateway",
       "subtitle": "Results API",
-      "icon": "/icons/aws/network/api-gateway.png",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/network/api-gateway.png",
       "x": 2080,
       "y": 340,
       "parentId": "vpc"
     },
     {
-      "id": "s3_raw",
-      "label": "S3",
-      "x": 880,
-      "y": 1010,
-      "subtitle": "Raw Bucket",
-      "icon": "/icons/aws/storage/s3-access-points.png"
-    },
-    {
-      "id": "s3_processed",
-      "label": "S3",
-      "x": 880,
-      "y": 1330,
-      "subtitle": "Processed Bucket",
-      "icon": "/icons/aws/storage/s3-access-points.png"
-    },
-    {
-      "id": "s3_curated",
-      "label": "S3",
-      "x": 880,
-      "y": 1650,
-      "subtitle": "Curated Bucket",
-      "icon": "/icons/aws/storage/s3-access-points.png"
+      "id": "datastore_lane",
+      "label": "Data Stores",
+      "icon": "/icons/aws/storage/s3-access-points.png",
+      "type": "container",
+      "x": 1320,
+      "y": 2150,
+      "width": 1180,
+      "height": 330
     },
     {
       "id": "dynamodb",
       "label": "DynamoDB",
-      "x": 1650,
-      "y": 1650,
       "subtitle": "Sentiment Results",
-      "icon": "/icons/aws/database/dynamodb.png"
+      "icon": "/icons/aws/database/dynamodb.png",
+      "x": 750,
+      "y": 90,
+      "parentId": "datastore_lane"
+    },
+    {
+      "id": "s3_raw",
+      "label": "S3 Raw",
+      "subtitle": "Landing Zone",
+      "icon": "/icons/aws/storage/s3-access-points.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "datastore_lane"
+    },
+    {
+      "id": "s3_processed",
+      "label": "S3 Processed",
+      "subtitle": "Cleaned Data",
+      "icon": "/icons/aws/storage/s3-access-points.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "datastore_lane"
+    },
+    {
+      "id": "s3_curated",
+      "label": "S3 Curated",
+      "subtitle": "Analytics-Ready",
+      "icon": "/icons/aws/storage/s3-access-points.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "datastore_lane"
+    },
+    {
+      "id": "edge_lane",
+      "label": "Edge / Users",
+      "icon": "/icons/aws/network/cloudfront.png",
+      "type": "container",
+      "x": 0,
+      "y": 0,
+      "width": 2500,
+      "height": 330
     },
     {
       "id": "cloudfront",
       "label": "CloudFront",
       "subtitle": "Dashboard CDN",
       "icon": "/icons/aws/network/cloudfront.png",
-      "x": 2500,
-      "y": 400
+      "x": 2290,
+      "y": 90,
+      "parentId": "edge_lane"
     },
     {
       "id": "kms",
       "label": "KMS",
-      "x": 50,
-      "y": 1010,
-      "subtitle": "5 Encryption Keys",
-      "icon": "/icons/aws/security/key-management-service.png"
+      "subtitle": "5 Keys",
+      "icon": "/icons/aws/security/key-management-service.png",
+      "x": 90,
+      "y": 770,
+      "parentId": "security_container"
+    },
+    {
+      "id": "observability_container",
+      "label": "Observability",
+      "x": 2700,
+      "y": 1170,
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "type": "container",
+      "width": 520,
+      "height": 330
     },
     {
       "id": "cloudwatch",
       "label": "CloudWatch",
-      "subtitle": "Logs & Alarms",
+      "subtitle": "Logs & Metrics",
       "icon": "/icons/aws/management/cloudwatch.png",
-      "x": 2500,
-      "y": 80
+      "x": 90,
+      "y": 90,
+      "parentId": "observability_container"
+    },
+    {
+      "id": "users",
+      "label": "Users",
+      "subtitle": "Web/Mobile Clients",
+      "icon": "/icons/aws/network/cloudfront-edge-location.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "edge_lane"
+    },
+    {
+      "id": "api_gateway_ingest",
+      "label": "API Gateway",
+      "subtitle": "POST /ingest",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "ingestion_lane"
+    },
+    {
+      "id": "lambda_ingest",
+      "label": "Lambda",
+      "subtitle": "Ingest Handler",
+      "icon": "/icons/aws/compute/lambda.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "ingestion_lane"
+    },
+    {
+      "id": "eventbridge",
+      "label": "EventBridge",
+      "subtitle": "S3 Event Triggers",
+      "icon": "/icons/aws/integration/step-functions.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "orchestration_lane"
+    },
+    {
+      "id": "processing_lane",
+      "label": "Processing",
+      "icon": "/icons/aws/analytics/glue.png",
+      "type": "container",
+      "x": 0,
+      "y": 1290,
+      "width": 740,
+      "height": 330
+    },
+    {
+      "id": "glue_preprocess",
+      "label": "Glue ETL",
+      "subtitle": "Text Cleaning",
+      "icon": "/icons/aws/analytics/glue.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "processing_lane"
+    },
+    {
+      "id": "glue_deidentify",
+      "label": "Glue ETL",
+      "subtitle": "De-ID (Healthcare)",
+      "icon": "/icons/aws/analytics/glue.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "processing_lane"
+    },
+    {
+      "id": "opensearch",
+      "label": "OpenSearch",
+      "subtitle": "Analytics (Finance)",
+      "icon": "/icons/aws/database/dynamodb.png",
+      "x": 970,
+      "y": 90,
+      "parentId": "datastore_lane"
+    },
+    {
+      "id": "serving_lane",
+      "label": "Serving / Analytics",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "type": "container",
+      "x": 0,
+      "y": 2750,
+      "width": 2500,
+      "height": 330
+    },
+    {
+      "id": "lambda_query",
+      "label": "Lambda",
+      "subtitle": "Query Handler",
+      "icon": "/icons/aws/compute/lambda.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "serving_lane"
+    },
+    {
+      "id": "api_gateway_results",
+      "label": "API Gateway",
+      "subtitle": "GET /results",
+      "icon": "/icons/aws/network/api-gateway.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "serving_lane"
+    },
+    {
+      "id": "quicksight",
+      "label": "QuickSight",
+      "subtitle": "Dashboard",
+      "icon": "/icons/aws/network/cloudfront.png",
+      "x": 2290,
+      "y": 90,
+      "parentId": "serving_lane"
+    },
+    {
+      "id": "iam",
+      "label": "IAM",
+      "subtitle": "7 Roles",
+      "icon": "/icons/aws/security/security-hub.png",
+      "x": 310,
+      "y": 770,
+      "parentId": "security_container"
+    },
+    {
+      "id": "sns",
+      "label": "SNS",
+      "subtitle": "Alarms",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "observability_container"
     }
   ],
   "edges": [
     {
       "id": "e1",
-      "source": "ingestion_api",
-      "target": "ingestion_lambda",
-      "label": "POST /ingest"
+      "source": "users",
+      "target": "api_gateway_ingest",
+      "label": "POST data"
     },
     {
       "id": "e2",
-      "source": "ingestion_lambda",
+      "source": "api_gateway_ingest",
+      "target": "lambda_ingest",
+      "label": "invoke"
+    },
+    {
+      "id": "e3",
+      "source": "lambda_ingest",
       "target": "kinesis",
       "label": "stream"
     },
     {
-      "id": "e3",
+      "id": "e4",
       "source": "kinesis",
       "target": "s3_raw",
-      "label": "batch write"
-    },
-    {
-      "id": "e4",
-      "source": "s3_raw",
-      "target": "glue_etl",
-      "label": "S3 events"
+      "label": "write"
     },
     {
       "id": "e5",
-      "source": "glue_etl",
+      "source": "s3_raw",
+      "target": "eventbridge",
+      "label": "S3 event"
+    },
+    {
+      "id": "e6",
+      "source": "eventbridge",
       "target": "step_functions",
       "label": "trigger"
     },
     {
-      "id": "e6",
-      "source": "step_functions",
-      "target": "s3_processed",
-      "label": "cleaned data"
-    },
-    {
       "id": "e7",
-      "source": "s3_processed",
-      "target": "comprehend",
-      "label": "healthcare"
+      "source": "step_functions",
+      "target": "glue_preprocess",
+      "label": "start job"
     },
     {
       "id": "e8",
+      "source": "glue_preprocess",
+      "target": "s3_processed",
+      "label": "write"
+    },
+    {
+      "id": "e9",
+      "source": "s3_processed",
+      "target": "glue_deidentify",
+      "label": "healthcare"
+    },
+    {
+      "id": "e10",
+      "source": "glue_deidentify",
+      "target": "comprehend",
+      "label": "inference"
+    },
+    {
+      "id": "e11",
       "source": "s3_processed",
       "target": "sagemaker",
       "label": "finance"
     },
     {
-      "id": "e9",
+      "id": "e12",
       "source": "comprehend",
       "target": "s3_curated",
-      "label": "sentiment scores"
-    },
-    {
-      "id": "e10",
-      "source": "sagemaker",
-      "target": "s3_curated",
-      "label": "sentiment scores"
-    },
-    {
-      "id": "e11",
-      "source": "s3_curated",
-      "target": "dynamodb",
-      "label": "index results"
-    },
-    {
-      "id": "e12",
-      "source": "dynamodb",
-      "target": "api_lambda",
-      "label": "query"
+      "label": "write"
     },
     {
       "id": "e13",
-      "source": "api_lambda",
-      "target": "api_gateway",
-      "label": "response"
+      "source": "sagemaker",
+      "target": "s3_curated",
+      "label": "write"
     },
     {
       "id": "e14",
-      "source": "api_gateway",
-      "target": "cloudfront",
-      "label": "dashboard API"
+      "source": "s3_curated",
+      "target": "dynamodb",
+      "label": "index"
     },
     {
       "id": "e15",
-      "source": "kms",
-      "target": "s3_raw",
-      "color": "purple",
-      "style": "dashed"
+      "source": "dynamodb",
+      "target": "lambda_query",
+      "label": "query"
     },
     {
       "id": "e16",
+      "source": "lambda_query",
+      "target": "api_gateway_results",
+      "label": "response"
+    },
+    {
+      "id": "e17",
+      "source": "api_gateway_results",
+      "target": "cloudfront",
+      "label": "API"
+    },
+    {
+      "id": "e18",
+      "source": "dynamodb",
+      "target": "quicksight",
+      "label": "analytics"
+    },
+    {
+      "id": "e19",
       "source": "kms",
-      "target": "dynamodb",
+      "target": "datastore_lane",
       "color": "purple",
       "style": "dashed"
     },
     {
-      "id": "e17",
+      "id": "e20",
       "source": "cloudwatch",
-      "target": "vpc",
+      "target": "ingestion_lane",
+      "color": "blue",
+      "style": "dotted"
+    },
+    {
+      "id": "e21",
+      "source": "cloudwatch",
+      "target": "processing_lane",
+      "color": "blue",
+      "style": "dotted"
+    },
+    {
+      "id": "e22",
+      "source": "cloudwatch",
+      "target": "ml_lane",
       "color": "blue",
       "style": "dotted"
     }
@@ -264,7 +501,7 @@
         "style": "solid"
       },
       {
-        "label": "Encryption",
+        "label": "Encryption (KMS)",
         "color": "purple",
         "style": "dashed"
       },
